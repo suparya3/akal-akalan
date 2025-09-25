@@ -1,0 +1,99 @@
+/* Import font yang romantis (opsional) */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,700&family=Poppins:wght@300&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #fdefee; /* Warna latar pink lembut */
+    color: #4f4a4a;
+    margin: 0;
+    padding: 40px 20px;
+    overflow-x: hidden;
+}
+
+.title-container, .closing-message {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    color: #d9534f;
+    font-size: 2.8em;
+    margin-bottom: 10px;
+}
+
+.scrapbook-page {
+    width: 100vw;
+    max-width: 1000px;
+    height: 80vh;
+    margin: 0 auto;
+    background: url('https://www.transparenttextures.com/patterns/paper-fibers.png'), #fffbf5;
+    border: 2px dashed #d3b8ae;
+    position: relative;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    border-radius: 5px;
+}
+
+.scrapbook-item {
+    position: absolute;
+    cursor: move;
+    padding: 10px;
+    background-color: #ffffff;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    border-radius: 4px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    width: 200px; /* Lebar default item */
+}
+
+.scrapbook-item:hover {
+    transform: scale(1.05) !important; /* Perbesar sedikit saat disentuh */
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    z-index: 100; /* Pastikan selalu di paling depan saat di-hover */
+}
+
+.scrapbook-item img {
+    width: 100%;
+    display: block;
+    border-radius: 2px;
+    pointer-events: none; /* Agar tidak mengganggu drag */
+}
+
+.scrapbook-item .caption {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 14px;
+    text-align: center;
+    margin: 8px 0 0 0;
+    color: #666;
+}
+
+.scrapbook-item.text-only {
+    background-color: #ffefc1; /* Warna seperti sticky note */
+    padding: 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1em;
+    text-align: center;
+}
+
+.closing-message {
+    margin-top: 40px;
+    font-style: italic;
+    color: #777;
+}
+
+.closing-message span {
+    display: block;
+    font-size: 0.8em;
+    margin-top: 5px;
+}
+
+/* Animasi Hati Berjatuhan */
+.hearts {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1;
+}
+.heart {
+    position: absolute; bottom: -50px; font-size: 20px; animation: fall 10s linear infinite;
+}
+.heart:nth-child(1) { left: 10%; animation-delay: 0s; } .heart:nth-child(2) { left: 25%; animation-delay: 2s; font-size: 16px; } .heart:nth-child(3) { left: 40%; animation-delay: 5s; } .heart:nth-child(4) { left: 65%; animation-delay: 1s; font-size: 18px; } .heart:nth-child(5) { left: 85%; animation-delay: 7s; }
+@keyframes fall { to { transform: translateY(-100vh); opacity: 0; } }
